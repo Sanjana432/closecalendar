@@ -1,0 +1,22 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: dotnet build
+      - run: dotnet run --no-build -- self-test
+      - run: node --check wwwroot/app.js
+      - run: |
+          set -euo pipefail
+          dotnet run --no-build -- demo amend > "$RUNNER_TEMP/close-schedule.json"
+          node -e 'const assert=require("node:assert/strict"); const report=require(process.argv[1]); assert.equal(report.changeCents,1400); assert.equal(report.closes.length,4);' "$RUNNER_TEMP/close-schedule.json"

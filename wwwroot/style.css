@@ -1,0 +1,52 @@
+:root { color-scheme: light; font-family: "Segoe UI",system-ui,sans-serif; color: #2f2925; background: #f7f2eb; --surface: #fffdfa; --line: #e4dacf; --accent: #82503d; --muted: #6b5d54; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header { background: #fcf7ef; border-bottom: 1px solid var(--line); }
+main,header div { width: calc(100% - 58px); max-width: 1140px; margin-inline: auto; }
+header div { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 10px; }
+header a { color: #4b3429; text-decoration: none; font-size: 1.18rem; font-weight: 750; letter-spacing: -.025em; }
+header span { color: var(--muted); font-size: .84rem; }
+.skip { padding: 8px; position: absolute; top: 8px; left: 8px; transform: translateY(-170%); background: white; z-index: 1; }
+.skip:focus { transform: none; }
+main { padding-block: 30px 44px; }
+h1,h2,p { margin: 0; }
+h1 { font-size: clamp(2rem,4.7vw,3.25rem); letter-spacing: -.055em; line-height: 1.1; }
+h2 { font-size: 1.06rem; }
+.intro { color: var(--muted); margin-top: 8px; line-height: 1.54; max-width: 71ch; }
+.panel,.totals article { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.controls { margin-block: 17px 12px; padding: 12px 14px; }
+form { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+label,summary { font-size: .85rem; font-weight: 670; }
+button,select,textarea { font: inherit; }
+select,textarea { color: inherit; background: white; border: 1px solid #bfb2a4; border-radius: 5px; padding: 8px 9px; max-width: 100%; }
+button { color: white; background: var(--accent); border: 1px solid var(--accent); border-radius: 5px; padding: 7px 10px; font-size: .86rem; font-weight: 680; cursor: pointer; }
+button:hover { filter: brightness(.92); }
+button:disabled { opacity: .58; cursor: wait; }
+:focus-visible { outline: 3px solid #6b742d; outline-offset: 3px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; }
+details label,textarea { display: block; margin-block: 6px; }
+textarea { width: min(100%,800px); resize: vertical; font: .82rem/1.45 ui-monospace,Consolas,monospace; }
+#status,.heading p { margin-top: 6px; font-size: .84rem; line-height: 1.47; color: var(--muted); }
+#status[data-error="true"],.loss { color: #9c3226; }
+.totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-bottom: 12px; }
+.totals article,.heading { padding: 12px 14px; }
+.totals span { display: block; color: var(--muted); font-size: .84rem; }
+.totals strong { display: block; margin-top: 4px; font-size: clamp(1rem,3vw,1.6rem); overflow-wrap: anywhere; }
+.heading { border-bottom: 1px solid var(--line); }
+.workbench { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 12px; align-items: start; }
+#months { margin: 0; padding: 6px; list-style: none; }
+.month { display: grid; grid-template-columns: 82px minmax(68px,1fr) minmax(50px,max-content); gap: 7px; align-items: center; width: 100%; text-align: left; border: 1px solid transparent; background: transparent; color: inherit; }
+.month[aria-pressed="true"] { background: #f5e9df; border-color: #dec9bb; }
+.month small { text-align: right; }
+.lanes { display: grid; gap: 3px; }
+.lanes span { display: block; height: 5px; border-radius: 2px; background: #bca595; }
+.lanes span + span { background: var(--accent); }
+.scroll { overflow: auto; }
+table { border-collapse: collapse; text-align: left; width: 100%; min-width: 325px; font-variant-numeric: tabular-nums; }
+th,td { border-bottom: 1px solid var(--line); padding: 9px 10px; font-size: .84rem; }
+thead { background: #f4ede5; color: var(--muted); }
+tbody tr:last-child :is(th,td) { border: 0; }
+@media(prefers-reduced-motion:no-preference) { button { transition: background-color 140ms ease; } .lanes span { animation: enter 185ms ease-out; transform-origin: left; } @keyframes enter { from { transform: scaleX(.65); } to { transform: scaleX(1); } } }
+@media(max-width:700px) { main,header div { width: calc(100% - 28px); } main { padding-top: 24px; } .workbench { grid-template-columns: minmax(0,1fr); } .totals { gap: 6px; } .totals article { padding: 8px; } }

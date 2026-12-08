@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CloseCalendar · Period allocations</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to period allocations</a>
+  <header><div><a href="/">CloseCalendar</a><span>Close review</span></div></header>
+  <main id="main">
+    <h1>Period allocations</h1>
+    <p class="intro">Compare planned revenue with a prospective amendment or cancellation. Inspect the affected close and the contracts that changed it.</p>
+    <section class="panel controls" aria-label="Schedule inputs">
+      <form id="settings"><label for="scenario">Example revision</label><select id="scenario"><option value="cancel">Cancel in December</option><option value="amend">Amend remaining amount</option><option value="original">Original terms</option></select><button type="submit">Load schedule</button></form>
+      <details><summary>Analyze contract JSON</summary><label for="input">Contracts and revision</label><textarea id="input" maxlength="65536" rows="10" spellcheck="false"></textarea><button type="button" id="replay">Analyze JSON</button></details>
+      <p id="status" role="status" aria-live="polite">Reading the example…</p>
+    </section>
+    <section id="results" aria-label="Allocation results" hidden>
+      <div id="totals" class="totals"></div>
+      <div class="workbench">
+        <section class="panel" aria-labelledby="calendar-title"><div class="heading"><h2 id="calendar-title">Monthly closes</h2><p>Muted bars show the original amount. Dark bars show the current amount.</p></div><ol id="months"></ol></section>
+        <section class="panel" aria-labelledby="details-title"><div class="heading"><h2 id="details-title">Close details</h2><p id="cumulative"></p></div><div class="scroll" tabindex="0" role="region" aria-label="Scrollable contract allocations"><table><thead><tr><th scope="col">Contract</th><th scope="col">Original</th><th scope="col">Current</th><th scope="col">Change</th></tr></thead><tbody id="contracts"></tbody></table></div></section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
