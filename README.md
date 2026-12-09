@@ -33,3 +33,5 @@ The start date is inclusive and the end date is exclusive. A revision affects on
 The scheduler measures cumulative elapsed calendar days, rounds cumulative recognition half-up to a cent, and differences adjacent month boundaries. The result conserves the original amount even when it divides unevenly across days. Revisions retain the amount recognized before their effective date and apply the same rule to the remainder. Dates include leap days. Input is limited to 128 contracts within a 1,096-day span.
 
 The sample uses a fictional straight-line daily policy. It does not model multiple performance obligations, billing, taxes, or an accounting standard. The built-in checks cover an amendment, a cancellation, leap-year allocation, cent conservation, and invalid revision targets.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
